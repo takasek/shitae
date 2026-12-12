@@ -119,6 +119,16 @@ node packages/cli/dist/index.js session <file.shitae>  # 同じ process で操�
 
 `session` は JSON Lines で操作一覧を照会し、分岐を選んで実行し、現在地を確認できる。通常応答は小さな summary と今回の receipt、操作一覧は選択に必要な情報に絞る。action/state/metadata/history/observation の詳細は必要なときだけ照会する。setTestVariant/reset と、同じ Session を使う GUI も提供する。[使用方法・CLI/ブラウザの実測](docs/design/session-usage.md) を参照。
 
+### 2案を同じ手順で比べる（実験的な補助ツール）
+
+「あとで確認する」を選んだ人は、次の画面でも変更を開けるか。[操作経路の比較](tools/path-review/README.md)では、2案で同じ手順を試し、状態が残っても操作が使えなくなる場所や、その先の行き先を調べられる。
+
+```sh
+node tools/path-review/review.mjs --html tools/path-review/cases/entry.json > paths.html
+```
+
+ビルド後にリポジトリのルートで実行し、`paths.html` をブラウザで開く。結果は設計を検討するための候補で、業務要件の合否は判定しない。
+
 ## ドキュメント
 
 - [docs/TUTORIAL.md](docs/TUTORIAL.md) — 一つの例で戻り先と状態の残り方を試す入門

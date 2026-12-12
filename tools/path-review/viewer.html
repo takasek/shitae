@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>操作の先を比べる | shitae</title>
+    <style>
+      :root {
+        font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+        line-height: 1.68;
+        color: #213637;
+        background: #f5f5f0;
+        --ink: #123938;
+        --teal: #03665c;
+        --line: #d7dfdc;
+        --dim: #526766;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main,
+      header > div {
+        max-width: 1240px;
+        padding: 0 30px;
+        margin: 0 auto;
+      }
+      header {
+        background: var(--ink);
+        color: white;
+        padding: 20px 0 24px;
+      }
+      header > div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      strong {
+        color: var(--teal);
+      }
+      small,
+      .minor {
+        font-size: 13px;
+        color: var(--dim);
+      }
+      header small {
+        letter-spacing: 0.14em;
+        font-weight: 700;
+        color: #a7dacf;
+        font-size: 11px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 25px;
+        letter-spacing: 0.02em;
+      }
+      h2 {
+        font-size: 18px;
+      }
+      h3 {
+        font-size: 15px;
+      }
+      p,
+      li,
+      button,
+      select,
+      input {
+        font-size: 14px;
+      }
+      select,
+      input,
+      button {
+        font-family: inherit;
+        line-height: 1.5;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 8px 11px;
+        background: white;
+        color: var(--ink);
+        max-width: 100%;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button {
+        color: var(--teal);
+        font-weight: 600;
+      }
+      button:hover {
+        background: #e1f2ee;
+        border-color: #74afa4;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #e1a953;
+        outline-offset: 1px;
+      }
+      header select {
+        font-size: 15px;
+        max-width: min(100%, 570px);
+        font-weight: 600;
+        padding: 12px;
+      }
+      main {
+        padding-bottom: 60px;
+        overflow-wrap: anywhere;
+      }
+      #intro {
+        margin: 18px 0 15px;
+      }
+      #intro p {
+        margin-top: 6px;
+      }
+      details {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 10px 14px;
+        margin: 10px 0;
+      }
+      summary {
+        font-weight: 600;
+        color: var(--teal);
+        font-size: 14px;
+      }
+      details p {
+        margin-top: 6px;
+      }
+      #trail,
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .bar {
+        justify-content: space-between;
+        margin: 18px 0 12px;
+      }
+      #trail {
+        margin: 10px 0 16px;
+      }
+      #trail b {
+        background: var(--ink);
+        color: white;
+        border-radius: 7px;
+        padding: 7px 12px;
+        font-size: 14px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      article {
+        min-width: 0;
+        background: white;
+        border: 1px solid #d4dcd9;
+        border-top: 3px solid #5a6788;
+        border-radius: 10px;
+        padding: 16px 20px;
+      }
+      article + article {
+        border-top-color: #008373;
+      }
+      .model {
+        font:
+          600 14px ui-monospace,
+          monospace;
+        color: #46516c;
+      }
+      article + article .model {
+        color: var(--teal);
+      }
+      article h2 {
+        margin: 7px 0 4px;
+        font-size: 20px;
+      }
+      article p {
+        margin-top: 6px;
+      }
+      .badge {
+        display: inline-block;
+        background: #edf1f0;
+        font-size: 13px;
+        font-weight: 700;
+        border-radius: 6px;
+        padding: 2px 9px;
+      }
+      .badge.yes {
+        background: #d8f2e8;
+        color: #00634e;
+      }
+      .badge.warn {
+        background: #fff0d4;
+        color: #814200;
+      }
+      article details {
+        border: none;
+        border-top: 1px solid #e4eae7;
+        padding: 9px 0 0;
+        margin: 12px 0 0;
+        border-radius: 0;
+      }
+      #delta {
+        padding: 11px 15px;
+        border-left: 3px solid #3e736a;
+        background: #e6efeb;
+        margin: 12px 0;
+        font-size: 14px;
+      }
+      #next {
+        display: grid;
+        gap: 7px;
+      }
+      #next button {
+        text-align: left;
+        display: grid;
+        grid-template-columns: 30fr 35fr 35fr;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 14px;
+      }
+      #next span {
+        font-weight: 400;
+        color: #465358;
+      }
+      #next b {
+        font-size: 14px;
+      }
+      #next .diff {
+        border-left: 4px solid #038476;
+      }
+      #next .diff span {
+        font-weight: 600;
+      }
+      #browse {
+        margin-top: 26px;
+        border-top: 1px solid var(--line);
+        padding-top: 5px;
+      }
+      #list {
+        margin-top: 10px;
+        max-height: 425px;
+        overflow: auto;
+        background: white;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+      }
+      #list button {
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: 52px 1fr 1fr;
+        gap: 10px;
+        width: 100%;
+        border-radius: 0;
+        text-align: left;
+        padding: 12px;
+      }
+      #list span {
+        font-weight: 400;
+        color: var(--dim);
+      }
+      #list .selected {
+        background: #dfefec;
+      }
+      #list p {
+        padding: 14px;
+      }
+      footer {
+        margin-top: 22px;
+      }
+      .note {
+        color: #864c0e;
+        font-size: 14px;
+      }
+      @media (max-width: 750px) {
+        header > div {
+          display: block;
+        }
+        header select {
+          width: 100%;
+          margin-top: 12px;
+          font-size: 14px;
+        }
+        main,
+        header > div {
+          padding-left: 14px;
+          padding-right: 14px;
+        }
+        .pair {
+          grid-template-columns: 1fr;
+        }
+        article {
+          padding: 12px 16px;
+        }
+        #next button,
+        #list button {
+          grid-template-columns: 1fr;
+          gap: 3px;
+        }
+        #search {
+          width: 100%;
+        }
+        .bar {
+          gap: 8px;
+        }
+        h1 {
+          font-size: 21px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div>
+          <small>SHITAE　 /　 DESIGN REVIEW</small>
+          <h1>操作の先を比べる</h1>
+        </div>
+        <select id="case" aria-label="比較する題材"></select>
+      </div>
+    </header>
+    <main>
+      <section id="intro"></section>
+      <section id="focus" tabindex="-1">
+        <div class="bar">
+          <h2>たどった手順</h2>
+          <small id="number"></small>
+        </div>
+        <nav id="trail" aria-label="現在の経路"></nav>
+        <div id="pair" class="pair" aria-live="polite"></div>
+        <div id="delta"></div>
+        <div class="bar">
+          <h2>次の一手</h2>
+          <small>操作を選んで、両案の移動先をたどれます</small>
+        </div>
+        <div id="next"></div>
+      </section>
+      <section id="browse">
+        <div class="bar">
+          <h2>経路を探す</h2>
+          <div>
+            <select id="filter" aria-label="経路の種類">
+              <option value="risk">操作なし・無効の最短例</option>
+              <option value="diff">操作の選択肢に差</option>
+              <option value="different">同じ手順で到着先に差</option>
+              <option value="all">すべての経路</option>
+            </select>
+          </div>
+          <input id="search" type="search" placeholder="画面名や操作名で検索" aria-label="画面名や操作名" />
+        </div>
+        <p id="reason" class="minor"></p>
+        <div id="list"></div>
+      </section>
+      <footer>
+        <p class="minor">
+          表示は探索した時点のモデルの記録です。条件ラベルは可能な選択肢ごとに実行しました。通信や利用者の意図は再現していません。実装の不具合や使いにくさの判定は、各経路を見て行ってください。
+        </p>
+      </footer>
+    </main>
+    <script type="application/json" id="payload">
+      /*RESULTS*/
+    </script>
+    <script>
+      'use strict';
+      const cases = JSON.parse(document.getElementById('payload').textContent),
+        by = id => document.getElementById(id);
+      let s, chosen;
+      const word = {
+        enabled: '有効',
+        disabled: '無効',
+        missing: '操作なし',
+        unresolved: '判定不能',
+        ambiguous: '同名が複数',
+        branch: '分岐が異なる',
+      };
+      const op = x =>
+        typeof x === 'string' ? x : x.back ? '↩ 組込み back' : x.action + (x.branch ? ' [' + x.branch + ']' : '');
+      const pathText = path => (path.length ? path.map(op).join(' → ') : '起点');
+      const letter = i => (i ? 'B' : 'A');
+      const loc = v => (v ? [v.location.component, v.location.variant].filter(Boolean).join(' / ') : '未実行');
+      const local = (v, i) =>
+        v ? (v.location.module === s.models[i].entry ? '' : v.location.module + ' › ') + loc(v) : loc(v);
+      const short = (v, i) => (v ? local(v, i) + ' · ' + v.value + ' · ' + word[v.status] : '未実行');
+      function el(tag, text, cls) {
+        const node = document.createElement(tag);
+        if (text !== undefined) node.textContent = text;
+        if (cls) node.className = cls;
+        return node;
+      }
+      function jump(id, focus = false) {
+        const btn = el('button');
+        btn.onclick = () => {
+          draw(id);
+          if (focus) by('focus').focus();
+        };
+        return btn;
+      }
+      function info(title, body) {
+        const box = el('details');
+        box.append(el('summary', title), el('p', body));
+        return box;
+      }
+      function load(i, id) {
+        s = cases[i];
+        by('case').value = String(i);
+        by('filter').value = 'risk';
+        by('search').value = '';
+        const meta = by('intro');
+        meta.replaceChildren(
+          el(
+            'h2',
+            s.caption ||
+              '「' + s.state.component + '」が「' + s.state.variant + '」の間に「' + s.action + '」を使えるか'
+          )
+        );
+        meta.append(
+          el(
+            'p',
+            '追加 ' +
+              s.depth +
+              ' 手まで　/　起点を含む ' +
+              s.rows.length +
+              ' 経路　/　' +
+              (s.truncated ? '探索上限で打切り' : '指定の深さまで探索') +
+              '　/　曖昧な操作などの保留 ' +
+              s.omissions.length +
+              ' 件',
+            s.truncated || s.omissions.length ? 'note' : 'minor'
+          )
+        );
+        for (const [j, ok] of s.observed.entries())
+          if (!ok)
+            meta.append(el('p', letter(j) + ' では指定した操作を観測できません。操作名も確認してください。', 'note'));
+        meta.append(
+          info(
+            '起点までの手順を見る　（' + s.after.length + ' 手）',
+            pathText(s.after) +
+              '　／　注目する状態　' +
+              s.state.component +
+              ' ・ ' +
+              s.state.variant +
+              '　／　操作　' +
+              s.action
+          )
+        );
+        if (s.omissions.length)
+          meta.append(
+            info(
+              '実行を保留した操作',
+              s.omissions.map(x => letter(x.side) + ' #' + x.id + ' ' + x.action + ' ' + word[x.status]).join(' ／ ')
+            )
+          );
+        draw(s.rows[id] ? id : (s.differences[0] ?? s.risks[0]?.id ?? 0));
+      }
+      function card(r, v, i) {
+        const a = el('article');
+        a.append(el('div', letter(i) + '　' + (s.labels?.[i] ? s.labels[i] + '　' : '') + s.models[i].name, 'model'));
+        if (!v) {
+          const x = r.blocks[i],
+            back = jump(x.at);
+          back.textContent = '#' + x.at + ' で手順を見直す';
+          a.append(el('h2', 'この案では未実行'), el('p', op(x.step) + '　' + word[x.reason]), back);
+          return a;
+        }
+        a.append(el('h2', local(v, i)), el('p', s.state.component + '　' + v.value));
+        const line = el('p', s.action + '　');
+        line.append(
+          el(
+            'span',
+            word[v.status],
+            'badge ' + (v.status === 'enabled' ? 'yes' : v.value === s.state.variant ? 'warn' : '')
+          )
+        );
+        a.append(line);
+        const risk = s.risks.find(x => x.id === r.id && x.side === i);
+        if (risk) {
+          if (risk.opened) a.append(el('p', '対象操作の直後です。すでに目的の画面にいる可能性があります。', 'minor'));
+          if (risk.recovery === null)
+            a.append(el('p', '状態を保って再び有効になる経路は、残りの探索範囲では未確認です。', 'minor'));
+          else {
+            const btn = jump(risk.recovery);
+            btn.textContent =
+              '再び有効になる最短の一例　' + pathText(s.rows[risk.recovery].path.slice(r.path.length)) + ' ↗';
+            const p = el('p');
+            p.append(btn);
+            a.append(p);
+          }
+        }
+        const more = el('details');
+        more.append(el('summary', '定義位置と操作一覧'));
+        for (const x of v.actions)
+          more.append(
+            el(
+              'p',
+              x.action +
+                '　' +
+                word[x.status] +
+                '　' +
+                x.branches.map(b => '[' + b + ']').join(' ') +
+                '　' +
+                x.sources.map(m => m.module + ':' + m.line + ' (' + m.host + ')').join('、'),
+              'minor'
+            )
+          );
+        more.append(el('p', '組込み back　' + (v.back ? '有効' : '無効'), 'minor'));
+        if (v.effects.length)
+          more.append(
+            el('p', '自由文の結果　' + v.effects.map(x => x.step + '手目 ' + x.text).join(' ／ '), 'minor')
+          );
+        a.append(more);
+        for (const d of v.diagnostics) a.append(el('p', d.code + ' ' + d.message, 'note'));
+        return a;
+      }
+      function draw(id) {
+        chosen = s.rows[id];
+        const r = chosen,
+          nav = by('trail'),
+          chain = [];
+        for (let t = r; t; t = s.rows[t.parent]) chain.unshift(t);
+        nav.replaceChildren();
+        for (const t of chain) {
+          if (t.id !== 0) nav.append(el('span', '→'));
+          const node = t.id === id ? el('b') : jump(t.id);
+          node.textContent = t.path.length ? op(t.path.at(-1)) : '起点';
+          nav.append(node);
+        }
+        by('number').textContent = '#' + id + '　追加 ' + r.path.length + ' 手';
+        by('pair').replaceChildren(...r.views.map((v, i) => card(r, v, i)));
+        const f = x => word[x.status] + x.branches.map(t => ' [' + t + ']').join('');
+        const pending = s.omissions.some(x => x.id === id);
+        by('delta').textContent =
+          (r.arrivalsDiffer ? '同じ手順で到着先が異なります。　' : '') +
+          (r.changes.length
+            ? '操作の差　' + r.changes.map(x => op(x) + '　' + x.sides.map(f).join(' → ')).join('　／　')
+            : r.views.every(Boolean)
+              ? pending
+                ? '保留した操作があるため、選択肢の一致は判定できません。'
+                : 'この時点で操作名・有効性・分岐の差はありません。'
+              : '片方の案でだけ実行した手順です。');
+        const next = by('next');
+        next.replaceChildren();
+        for (const child of s.rows.filter(x => x.parent === id)) {
+          const b = jump(child.id);
+          b.append(
+            el('b', op(child.path.at(-1))),
+            ...child.views.map((v, i) => el('span', letter(i) + '　' + short(v, i)))
+          );
+          if (short(child.views[0], 0) !== short(child.views[1], 1)) b.className = 'diff';
+          next.append(b);
+        }
+        if (!next.childElementCount)
+          next.append(
+            el(
+              'p',
+              r.path.length === s.depth
+                ? '指定した深さまで到達しました。'
+                : s.truncated
+                  ? 'ここから先は探索の上限を含むため未確認です。'
+                  : pending
+                    ? '保留した操作があり、実行済みの次の手順はありません。'
+                    : '実行可能な一手はありません。',
+              'minor'
+            )
+          );
+        if (s.truncated && r.path.length < s.depth)
+          next.append(el('p', '上限のため、表示していない経路がある可能性があります。', 'note'));
+        list();
+      }
+      function list() {
+        const text = by('search').value.trim(),
+          f = by('filter').value,
+          box = by('list');
+        box.replaceChildren();
+        for (const r of s.rows) {
+          const risk = s.risks.filter(x => x.id === r.id);
+          if (
+            (f === 'risk' && !risk.length) ||
+            (f === 'diff' && !r.changes.length) ||
+            (f === 'different' && !r.arrivalsDiffer)
+          )
+            continue;
+          const name = pathText(r.path),
+            to = r.views.map(local),
+            tags = risk.map(x => letter(x.side) + (x.opened ? ' 操作直後' : '')).join('・');
+          if (text && ![name, ...to, ...r.changes.map(op)].some(t => t.includes(text))) continue;
+          const btn = jump(r.id, true);
+          if (r.id === chosen.id) btn.className = 'selected';
+          btn.append(
+            el('span', '#' + r.id),
+            el('b', name),
+            el('span', (f === 'risk' ? tags + '　' : '') + [...new Set(to)].join(' ｜ '))
+          );
+          box.append(btn);
+        }
+        by('reason').textContent =
+          box.childElementCount +
+          ' 経路　' +
+          (f === 'risk'
+            ? '指定状態のまま操作がない・無効な場所を、案と到着先と操作状態ごとにまとめています。対象操作の直後は分けて表示します。'
+            : '起点から手順の短い順に表示します。');
+        if (!box.childElementCount) box.append(el('p', '当てはまる経路はありません。'));
+      }
+      cases.forEach((x, i) => {
+        const e = el(
+          'option',
+          String(i + 1).padStart(2, '0') + '　' + (x.title || x.models.map(m => m.name).join(' / '))
+        );
+        e.value = i;
+        by('case').append(e);
+      });
+      by('case').onchange = () => load(Number(by('case').value));
+      by('filter').onchange = list;
+      by('search').oninput = list;
+      load(0);
+    </script>
+  </body>
+</html>
