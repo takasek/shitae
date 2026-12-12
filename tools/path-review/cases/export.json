@@ -1,0 +1,20 @@
+{
+  "caption": "選択範囲をコピーした。成功の通知と範囲変更の順番で、再コピーできるかが変わるか。",
+  "labels": ["簡略化した元の案", "範囲変更で成功表示を消す"],
+  "title": "画像書き出し · 範囲を変えた後すぐ再コピーできるか",
+  "models": [
+    "models/current.shitae",
+    "models/change.shitae"
+  ],
+  "after": [
+    "開く",
+    "コピー(ボタン.可能?)"
+  ],
+  "state": {
+    "component": "ボタン",
+    "variant": "成功"
+  },
+  "action": "コピー(ボタン.可能?)",
+  "depth": 2,
+  "budget": 100
+}
